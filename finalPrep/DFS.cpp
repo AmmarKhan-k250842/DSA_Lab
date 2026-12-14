@@ -1,0 +1,54 @@
+#include <iostream>
+using namespace std;
+
+
+const int V = 5;
+int adj[V][V];
+bool visited[V];
+
+int q[V];
+int front = 0, rear = 0;
+
+
+void enqueue(int val) { q[rear++] = val; }
+int dequeue() { return q[front++]; }
+bool isEmpty() { return (front == rear); }
+
+void addEdge(int u, int v)
+{
+    adj[u][v] = 1;
+    adj[v][u] = 1;
+}
+
+void BFS(int start)
+{
+    visited[start] = true;
+    enqueue(start);
+
+    while(!isEmpty())
+    {
+        int u = dequeue();
+
+        for(int v = 0; v < V; v++)
+        {
+            if(adj[u][v] == 1 && !visited[v])
+            {
+                visited[v] = true;
+                enqueue(v);
+            }
+        }
+    }
+}
+
+void DFS(int u)
+{
+    visited[u] = true;
+
+    for(int v = 0; v < V; v++)
+    {
+        if(adj[u][v] == 1 && !visited[v])
+        {
+            DFS(v);
+        }
+    }
+}
